@@ -5,6 +5,11 @@
   "additionalProperties": false,
   "required": ["kind", "title", "summary", "persona", "goal", "benefit", "acceptance"],
   "properties": {
+    "acceptance_gate": {
+      "type": "object",
+      "minProperties": 1,
+      "description": "Explicit CI workflow/job requirements and whether human acceptance is also required. Defaults to human acceptance when absent."
+    },
     "kind": {"type": "string", "const": "story", "minLength": 1, "pattern": "\\S", "maxLength": 65536},
     "title": {"type": "string", "maxLength": 256, "minLength": 1, "pattern": "\\S"},
     "summary": {"type": "string", "minLength": 1, "pattern": "\\S", "maxLength": 65536},

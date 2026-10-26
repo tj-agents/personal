@@ -4,6 +4,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from tj_personal_work_items.acceptance import FENCE, AcceptanceGate
+
 TEMPLATES = Path(__file__).resolve().parent / "templates"
 KINDS = ("feature", "story", "task", "bug", "mistake", "debt")
 
@@ -57,6 +59,11 @@ def validate(item: object) -> dict[str, Any]:
         raise ItemError("missing fields: " + ", ".join(missing))
     for name, value in item.items():
         check_value(value, spec["properties"][name], name)
+    if "acceptance_gate" in item:
+        try:
+            AcceptanceGate.parse(item["acceptance_gate"])
+        except ValueError as error:
+            raise ItemError(str(error)) from error
     if "\n" in item["title"] or "\r" in item["title"]:
         raise ItemError("title must be one line")
     return item
@@ -74,6 +81,15 @@ def render(item: dict[str, Any]) -> str:
     for name, rule in spec["properties"].items():
         if "title" in rule and name in item:
             lines.extend(["", "## " + rule["title"], "", item[name].strip()])
+    if "acceptance_gate" in item:
+        lines.extend(
+            [
+                "",
+                f"```{FENCE}",
+                json.dumps(item["acceptance_gate"], sort_keys=True),
+                "```",
+            ]
+        )
     metadata = [f"Kind: {item['kind']}"]
     for name in ("priority", "owner"):
         if name in item:

@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+from typing import Any
 from urllib.parse import parse_qsl, urlparse
 
 from runtime_bootstrap import bootstrap
@@ -29,11 +30,11 @@ class APIError(ItemError):
         self.status = status
 
 
-def digest(value):
+def digest(value: str) -> str:
     return hashlib.sha256(value.encode("utf-8")).hexdigest()
 
 
-def json_text(value):
+def json_text(value: object) -> str:
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
 
 
@@ -203,7 +204,7 @@ def issue_number(value, repository):
     return int(number)
 
 
-def metadata(body):
+def metadata(body: object) -> tuple[dict[str, Any], str]:
     if not isinstance(body, str):
         raise ItemError("managed issue body must be text")
     match = MARKER.search(body)
@@ -223,7 +224,9 @@ def metadata(body):
         raise ItemError("invalid managed issue metadata") from error
 
 
-def body_for(item, request, existing=None):
+def body_for(
+    item: dict[str, Any], request: str, existing: dict[str, Any] | None = None
+) -> str:
     text = render(item).rstrip("\n")
     info = {"request_id": request, "kind": item["kind"],
             "creation_hash": existing["creation_hash"] if existing else digest(json_text(item)), "render_hash": digest(text),

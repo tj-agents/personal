@@ -171,6 +171,11 @@
       "type": "object",
       "minProperties": 1,
       "description": "Typed Core disposition transported as one deterministic agent-handoff-disposition fence; Core owns semantic handling."
+    },
+    "acceptance_gate": {
+      "type": "object",
+      "minProperties": 1,
+      "description": "Explicit CI workflow/job requirements and whether human acceptance is also required. Defaults to human acceptance when absent."
     }
   }
 }

@@ -11,7 +11,11 @@ package = false
 dev = ["mypy>=2.4.0", "pytest>=9.1.1", "ruff>=0.17.1"]
 
 [tool.ruff]
-include = [".agents/tests/test_personal_*.py"]
+include = [
+    ".agents/tests/test_personal_*.py",
+    ".agents/personal/utility/work-item/lifecycle.py",
+    ".agents/personal/utility/work-item/runtime/src/tj_personal_work_items/acceptance.py",
+]
 target-version = "py312"
 
 [tool.ruff.lint]
@@ -20,7 +24,20 @@ select = ["E", "W", "F", "I", "N", "UP", "B", "A", "BLE", "C4", "SIM", "PTH", "P
 [tool.mypy]
 strict = true
 warn_unreachable = true
-files = [".agents/tests/test_personal_packaging.py"]
+files = [
+    ".agents/tests/test_personal_packaging.py",
+    ".agents/tests/test_personal_lifecycle.py",
+    ".agents/personal/utility/work-item/lifecycle.py",
+    ".agents/personal/utility/work-item/runtime/src/tj_personal_work_items/acceptance.py",
+]
+mypy_path = [
+    ".agents/personal/utility/work-item",
+    ".agents/personal/utility/work-item/runtime/src",
+]
+
+[[tool.mypy.overrides]]
+module = ["github_tracker", "runtime_bootstrap", "tj_personal_work_items.records", "tj_personal_work_items.request_journal"]
+ignore_errors = true
 
 [tool.pytest]
 strict = true
