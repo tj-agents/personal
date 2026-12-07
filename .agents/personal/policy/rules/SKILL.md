@@ -50,7 +50,28 @@ configuration switches, duplicate paths or process machinery only for a concrete
 capabilities the project already selects. Verify the behavior and meaningful failure paths in proportion
 to the change, with tests that prove behavior rather than restate the implementation.
 
-## 3. Established problem records
+## 3. Complete goal in one PR
+
+For an agreed personal-project goal, deliver the complete implementation in one PR per repository.
+Use staged PRs only when the user explicitly requests them or approves a staged plan. A phase,
+delegation or existing draft does not change the agreed scope or authorize another PR.
+
+Read the complete request and handoff before design or delegation. Carry every requested deliverable
+through design, bounded assignments and plan promotion: before dispatch, the parent owns or assigns
+each implementation, or verifies with evidence that existing behavior already satisfies it. Before
+reporting delivery, compare the whole outcome with actual implementation, consumption and verification.
+Documentation, a future-work list, an unpublished experiment or an unconsumed dependency fix does not
+complete requested code. Preserve real runtime, ownership, publication and approval gates; continue
+independent authorized work and surface the precise decision when a gate conflicts with the agreed PR.
+
+```text
+Request: complete a local setup with Auth, Azure/Infra and persistence in one PR.
+Assignment: a worker owns Auth only; the parent owns or assigns Infra, persistence and dependency adoption.
+Candidate: Auth and documentation are done, but Infra is unpublished and persistence has no owner.
+Decision: the requested setup is incomplete; finish the authorized remaining implementation in the same PR.
+```
+
+## 4. Established problem records
 
 Owns automatic recording of established personal bugs, agent or process mistakes, and deliberate debt.
 Within authorized work in an explicitly adopted personal project, record them through Personal's selected
@@ -73,7 +94,7 @@ An acknowledged repeated native close prepare failure occurs during item A:
 3. Continue item A; do not create a duplicate item or take over the repair.
 ```
 
-## 4. Plans
+## 5. Plans
 
 Track work as a GitHub issue or project item. A plan committed under `plans/` is only the detailed
 implementation plan behind one such item and links to it; working plans stay machine-local.
